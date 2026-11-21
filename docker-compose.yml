@@ -11,6 +11,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./backup-sql:/tmp/backup-sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -24,6 +25,8 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: bunker4-backend
+    volumes:
+      - ./informes:/informes
     ports:
       - "8000:8000"
     env_file:
